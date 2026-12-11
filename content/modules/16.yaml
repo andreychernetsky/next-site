@@ -1,0 +1,12 @@
+number: 16
+title: "Двухголосие: бемоли"
+plannedLessons: 6
+summary: Двухголосие в бемольных тональностях.
+openLessons: 
+ - 1 
+ - 2
+topics:
+  - a-moll и C-dur
+  - d-moll и F-dur
+  - g-moll и Bb-dur
+  - c-moll и Es-dur

@@ -1,0 +1,12 @@
+number: 22
+title: "Транспонирование"
+plannedLessons: 5
+summary: "Транспонирование по функциям T–S–D и параллельные тональности."
+openLessons:
+  - 1
+topics:
+  - a-moll → e-moll
+  - e-moll → h-moll
+  - h-moll → fis-moll
+  - fis-moll → cis-moll
+  - cis-moll → gis-moll

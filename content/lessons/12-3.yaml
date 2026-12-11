@@ -1,0 +1,50 @@
+# Урок 3 модуля 12 — Диктанты 16–18. Диктанты модуля.
+module: 12
+order: 3
+title: "Диктанты 16–18"
+tasks:
+  - id: d16
+    title: "Диктант 16"
+  - id: d17
+    title: "Диктант 17"
+  - id: d18
+    title: "Диктант 18"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 16"
+    id: d16
+  - type: audio
+    src: "/audio/module12/16.mp3"
+    title: "Аудиозапись диктанта 16"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/16.jpg"
+    alt: "Нотная запись диктанта 16"
+
+  - type: heading
+    text: "Диктант 17"
+    id: d17
+  - type: audio
+    src: "/audio/module12/17.mp3"
+    title: "Аудиозапись диктанта 17"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/17.jpg"
+    alt: "Нотная запись диктанта 17"
+
+  - type: heading
+    text: "Диктант 18"
+    id: d18
+  - type: audio
+    src: "/audio/module12/18.mp3"
+    title: "Аудиозапись диктанта 18"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/18.jpg"
+    alt: "Нотная запись диктанта 18"
+

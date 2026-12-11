@@ -1,0 +1,107 @@
+# Урок 1 модуля 2 «Ритм на каждой струне» — перенесён из лекции «Ритмические упражнения на первой струне.docx».
+module: 2
+order: 1
+title: "Ритмические упражнения на первой струне"
+quote:
+  text: "Цели — это мечты с ногами."
+  author: "Декстер Егер"
+tasks:
+  - id: les1
+    title: "Целыми нотами"
+  - id: les2
+    title: "Половинными нотами"
+  - id: les3
+    title: "Четвертными нотами"
+  - id: les4
+    title: "Восьмыми нотами"
+  - id: les5
+    title: "Шестнадцатыми нотами"
+  - id: les6
+    title: "Четверть и две восьмые"
+  - id: les7
+    title: "Две восьмые и четверть"
+  - id: les8
+    title: "Восьмая и две шестнадцатые"
+  - id: les9
+    title: "Синкопированный ритм"
+  - id: les10
+    title: "Четверть с точкой и восьмая"
+  - id: les11
+    title: "Четверть и четыре шестнадцатые"
+blocks:
+  - type: heading
+    text: "Целыми нотами"
+    id: les1
+  - type: image
+    src: "/img/module2/photoLes1/1.jpg"
+    alt: "Упражнение целыми нотами на первой струне, аккорд C"
+
+  - type: heading
+    text: "Половинными нотами"
+    id: les2
+  - type: image
+    src: "/img/module2/photoLes1/2.jpg"
+    alt: "Упражнение половинными нотами на первой струне, аккорд Em"
+
+  - type: heading
+    text: "Четвертными нотами"
+    id: les3
+  - type: image
+    src: "/img/module2/photoLes1/3.jpg"
+    alt: "Упражнение четвертными нотами на первой струне, аккорд Am"
+
+  - type: heading
+    text: "Восьмыми нотами"
+    id: les4
+  - type: image
+    src: "/img/module2/photoLes1/4.jpg"
+    alt: "Упражнение восьмыми нотами на первой струне, аккорд Dsus2"
+
+  - type: heading
+    text: "Шестнадцатыми нотами"
+    id: les5
+  - type: image
+    src: "/img/module2/photoLes1/5.jpg"
+    alt: "Упражнение шестнадцатыми нотами на первой струне, аккорд Fmaj"
+
+  - type: heading
+    text: "Четверть и две восьмые"
+    id: les6
+  - type: image
+    src: "/img/module2/photoLes1/6.jpg"
+    alt: "Ритм «четверть и две восьмые» на первой струне, аккорд A"
+
+  - type: heading
+    text: "Две восьмые и четверть"
+    id: les7
+  - type: image
+    src: "/img/module2/photoLes1/7.jpg"
+    alt: "Ритм «две восьмые и четверть» на первой струне"
+
+  - type: heading
+    text: "Восьмая и две шестнадцатые"
+    id: les8
+  - type: image
+    src: "/img/module2/photoLes1/8.jpg"
+    alt: "Ритм «восьмая и две шестнадцатые» на первой струне"
+
+  - type: heading
+    text: "Синкопированный ритм"
+    id: les9
+  - type: image
+    src: "/img/module2/photoLes1/9.jpg"
+    alt: "Синкопированный ритм на первой струне"
+
+  - type: heading
+    text: "Четверть с точкой и восьмая"
+    id: les10
+  - type: image
+    src: "/img/module2/photoLes1/10.jpg"
+    alt: "Ритм «четверть с точкой и восьмая» на первой струне"
+
+  - type: heading
+    text: "Четверть и четыре шестнадцатые"
+    id: les11
+  - type: image
+    src: "/img/module2/photoLes1/11.jpg"
+    alt: "Ритм «четверть и четыре шестнадцатые» на первой струне"

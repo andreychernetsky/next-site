@@ -1,0 +1,37 @@
+# Урок 3 модуля 7 — Диктанты 7–8. Диктанты модуля.
+module: 7
+order: 3
+title: "Диктанты 7–8"
+tasks:
+  - id: d7
+    title: "Диктант 7"
+  - id: d8
+    title: "Диктант 8"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 7"
+    id: d7
+  - type: audio
+    src: "/audio/module7/7.mp3"
+    title: "Аудиозапись диктанта 7"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module7/photoLes1/7.jpg"
+    alt: "Нотная запись диктанта 7"
+
+  - type: heading
+    text: "Диктант 8"
+    id: d8
+  - type: audio
+    src: "/audio/module7/8.mp3"
+    title: "Аудиозапись диктанта 8"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module7/photoLes1/8.jpg"
+    alt: "Нотная запись диктанта 8"
+

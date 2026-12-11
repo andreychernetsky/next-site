@@ -1,0 +1,13 @@
+number: 20
+title: "Одноголосие"
+plannedLessons: 6
+summary: "Мелодия и бас в бемольных тональностях."
+openLessons:
+  - 1
+topics:
+  - a-moll и C-dur
+  - d-moll и F-dur
+  - g-moll и Bb-dur
+  - c-moll и Eb-dur
+  - f-moll и Ab-dur
+  - bb-moll и Db-dur

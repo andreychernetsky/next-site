@@ -1,0 +1,12 @@
+number: 23
+title: "Транспонирование"
+plannedLessons: 5
+summary: "Транспонирование по функциям T–S–D в бемольных тональностях."
+openLessons:
+  - 1
+topics:
+  - a-moll/C-dur → d-moll/F-dur
+  - d-moll/F-dur → g-moll/Bb-dur
+  - g-moll/Bb-dur → c-moll/Eb-dur
+  - c-moll/Eb-dur → f-moll/Ab-dur
+  - f-moll/Ab-dur → bb-moll/Db-dur

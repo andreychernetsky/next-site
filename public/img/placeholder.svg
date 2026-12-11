@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Заглушка изображения">
+  <rect width="1200" height="800" fill="#efe9df"/>
+  <rect x="40" y="40" width="1120" height="720" fill="none" stroke="#c9bfae" stroke-width="4" stroke-dasharray="16 12"/>
+  <text x="600" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#6e6574">Замените изображение</text>
+  <text x="600" y="450" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#8d8494">1200 × 800, JPG или PNG</text>
+</svg>

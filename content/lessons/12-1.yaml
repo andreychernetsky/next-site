@@ -1,0 +1,50 @@
+# Урок 1 модуля 12 — Диктанты 10–12. Диктанты модуля.
+module: 12
+order: 1
+title: "Диктанты 10–12"
+tasks:
+  - id: d10
+    title: "Диктант 10"
+  - id: d11
+    title: "Диктант 11"
+  - id: d12
+    title: "Диктант 12"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 10"
+    id: d10
+  - type: audio
+    src: "/audio/module12/10.mp3"
+    title: "Аудиозапись диктанта 10"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/10.jpg"
+    alt: "Нотная запись диктанта 10"
+
+  - type: heading
+    text: "Диктант 11"
+    id: d11
+  - type: audio
+    src: "/audio/module12/11.mp3"
+    title: "Аудиозапись диктанта 11"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/11.jpg"
+    alt: "Нотная запись диктанта 11"
+
+  - type: heading
+    text: "Диктант 12"
+    id: d12
+  - type: audio
+    src: "/audio/module12/12.mp3"
+    title: "Аудиозапись диктанта 12"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/12.jpg"
+    alt: "Нотная запись диктанта 12"
+

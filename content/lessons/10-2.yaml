@@ -1,0 +1,173 @@
+# Урок 2 модуля 10 «Сочинение мелодий: мажор с бемолями».
+# Тот же метод, что в уроке 1, но в фа-мажоре (F-dur): теория → аккомпанемент → схемы → вопросы.
+module: 10
+order: 2
+title: "Сочинение мелодии на основе T, S, D в F-мажоре"
+quote:
+  text: "Вера может быть кратко определена как неподвластная логике убежденность в возможности невероятного."
+  author: "Х. Л. Менкен"
+tasks:
+  - id: theory
+    title: "Теория: T, S, D в F-мажоре"
+  - id: les1
+    title: "Аккордовые тоны T, S, D"
+  - id: les2
+    title: "Опорные звуки"
+  - id: les3
+    title: "Те же звуки в других позициях"
+  - id: les4
+    title: "Те же звуки во II и III позициях"
+  - id: les5
+    title: "Опорные звуки в нижнем регистре"
+  - id: les6
+    title: "Те же звуки в I и III позициях"
+  - id: les7
+    title: "Фраза из четырёх звуков"
+  - id: les8
+    title: "Половинные и целые"
+  - id: les9
+    title: "Ритм: четверти и половинные"
+  - id: les10
+    title: "Ритм: восьмые"
+  - id: les11
+    title: "Высокие позиции"
+  - id: les12
+    title: "Проходящие ноты"
+blocks:
+  - type: heading
+    text: "Теория: T, S, D в F-мажоре"
+    id: theory
+
+  - type: text
+    html: >-
+      <p>После до-мажора переходим к первой бемольной тональности — фа-мажор (F-dur).
+      В ней при ключе один бемоль, си♭, а все главные функции строятся по той же схеме,
+      что и в C-dur: тоника, субдоминанта и доминанта.</p>
+      <p>Ступени гаммы: фа (I), соль (II), ля (III), си♭ (IV), до (V), ре (VI),
+      ми (VII), фа (I).</p>
+      <table>
+      <thead>
+      <tr><th>Обозначение</th><th>Функция</th><th>Ступень</th><th>Аккорд</th><th>Состав трезвучия</th></tr>
+      </thead>
+      <tbody>
+      <tr><td><strong>T</strong></td><td>Тоника</td><td>I</td><td>F</td><td>фа – ля – до</td></tr>
+      <tr><td><strong>S</strong></td><td>Субдоминанта</td><td>IV</td><td>Bb</td><td>си♭ – ре – фа</td></tr>
+      <tr><td><strong>D</strong></td><td>Доминанта</td><td>V</td><td>C</td><td>до – ми – соль</td></tr>
+      </tbody>
+      </table>
+      <ul>
+      <li><strong>Тоника (T, I ступень)</strong> — «дом», точка покоя: с неё мелодия начинается
+      и ею заканчивается.</li>
+      <li><strong>Субдоминанта (S, IV ступень)</strong> — мягкое движение, уводит от тоники;
+      в F-dur это Bb, а не B, потому что IV ступень — си♭.</li>
+      <li><strong>Доминанта (D, V ступень)</strong> — напряжение, которое разрешается обратно
+      в тонику.</li>
+      </ul>
+      <p>Классическая аккордовая цепочка: <strong>S — T — S — D — T</strong>. В фа-мажоре это
+      <strong>Bb — F — Bb — C — F</strong> (ступени: IV — I — IV — V — I). Именно на неё записан
+      аккомпанемент ниже.</p>
+
+  - type: audio
+    src: "/audio/module10/STSDT-F-dur.mp3"
+    title: "Аккомпанемент: S — T — S — D — T (F-dur)"
+
+  - type: text
+    html: >-
+      <p>Включайте аккомпанемент и играйте мелодию по схемам ниже: сначала только опорные
+      звуки аккордов, затем движение по звукам аккорда, ритмические варианты и проходящие ноты.</p>
+
+  - type: heading
+    text: "Аккордовые тоны T, S, D"
+    id: les1
+  - type: image
+    src: "/img/module10/photoLes2/1.jpg"
+    alt: "Нотная схема: аккордовые тоны T, S, D в фа-мажоре"
+
+  - type: heading
+    text: "Опорные звуки"
+    id: les2
+  - type: image
+    src: "/img/module10/photoLes2/2.jpg"
+    alt: "Нотная схема: опорные звуки аккордов"
+
+  - type: heading
+    text: "Те же звуки в других позициях"
+    id: les3
+  - type: image
+    src: "/img/module10/photoLes2/3.jpg"
+    alt: "Нотная схема: те же звуки в других позициях"
+
+  - type: heading
+    text: "Те же звуки во II и III позициях"
+    id: les4
+  - type: image
+    src: "/img/module10/photoLes2/4.jpg"
+    alt: "Нотная схема: те же звуки во II и III позициях"
+
+  - type: heading
+    text: "Опорные звуки в нижнем регистре"
+    id: les5
+  - type: image
+    src: "/img/module10/photoLes2/5.jpg"
+    alt: "Нотная схема: опорные звуки в нижнем регистре"
+
+  - type: heading
+    text: "Те же звуки в I и III позициях"
+    id: les6
+  - type: image
+    src: "/img/module10/photoLes2/6.jpg"
+    alt: "Нотная схема: те же звуки в I и III позициях"
+
+  - type: heading
+    text: "Фраза из четырёх звуков"
+    id: les7
+  - type: image
+    src: "/img/module10/photoLes2/7.jpg"
+    alt: "Нотная схема: короткая фраза из четырёх звуков"
+
+  - type: heading
+    text: "Половинные и целые"
+    id: les8
+  - type: image
+    src: "/img/module10/photoLes2/8.jpg"
+    alt: "Нотная схема: половинные и целые длительности"
+
+  - type: heading
+    text: "Ритм: четверти и половинные"
+    id: les9
+  - type: image
+    src: "/img/module10/photoLes2/9.jpg"
+    alt: "Нотная схема: ритм из четвертей и половинных"
+
+  - type: heading
+    text: "Ритм: восьмые"
+    id: les10
+  - type: image
+    src: "/img/module10/photoLes2/10.jpg"
+    alt: "Нотная схема: ритм с восьмыми"
+
+  - type: heading
+    text: "Высокие позиции"
+    id: les11
+  - type: image
+    src: "/img/module10/photoLes2/11.jpg"
+    alt: "Нотная схема: мелодия в высоких позициях"
+
+  - type: heading
+    text: "Проходящие ноты"
+    id: les12
+  - type: image
+    src: "/img/module10/photoLes2/12.jpg"
+    alt: "Нотная схема: мелодия с проходящими нотами"
+
+  - type: quiz
+    title: "Проверьте себя"
+    items:
+      - q: "Какой знак при ключе в фа-мажоре и на какой ступени он стоит?"
+        a: "Один бемоль — си♭, на IV ступени."
+      - q: "Какие трезвучия образуют T, S и D в F-dur?"
+        a: "T — F (фа – ля – до), S — Bb (си♭ – ре – фа), D — C (до – ми – соль)."
+      - q: "Как выглядит цепочка S – T – S – D – T в фа-мажоре?"
+        a: "Bb – F – Bb – C – F."
+      - q: "Почему субдоминанта в F-dur — это Bb, а не B?"
+        a: "Потому что IV ступень в фа-мажоре — си♭: трезвучие строится из си♭, ре и фа."

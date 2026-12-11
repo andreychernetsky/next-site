@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Размещение на hoster.by и связка с блогом</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #0d2b1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 3pt 0; }
+
+  .cover {
+    position: relative;
+    padding: 20pt 22pt 18pt;
+    border-radius: 16pt;
+    background: #0d2b1d;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 13pt;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -70pt; top: -90pt;
+    width: 220pt; height: 220pt;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,244,92,.22), transparent 65%);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8pt; margin-bottom: 18pt; }
+
+  .brand__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28pt; height: 28pt; border-radius: 8pt;
+    background: #c9f45c; color: #071d12; font-size: 8pt; font-weight: 800;
+  }
+
+  .brand__name { font-size: 10pt; font-weight: 700; }
+  .brand__sub {
+    display: block; font-size: 7.5pt; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 1pt;
+  }
+
+  .cover h1 { position: relative; z-index: 1; font-size: 23pt; line-height: 1.05; max-width: 128mm; }
+  .cover__lead { position: relative; z-index: 1; margin: 9pt 0 0; font-size: 11pt; color: #c9f45c; font-weight: 600; max-width: 125mm; }
+  .cover__meta { position: relative; z-index: 1; margin-top: 14pt; font-size: 8.5pt; color: rgba(255,255,255,.55); }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 8pt;
+    margin: 13pt 0 7pt; padding-bottom: 5pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-after: avoid;
+  }
+
+  .section-title__num { font-size: 8.5pt; font-weight: 800; letter-spacing: .14em; color: #2b7a4f; }
+  .section-title h2 { font-size: 14.5pt; }
+
+  .card {
+    border: 1pt solid #dfe7d7;
+    border-radius: 12pt;
+    padding: 11pt 13pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+
+  .card--accent { border-color: #c9f45c; background: #fbfdf6; }
+
+  .card__head { display: flex; align-items: center; gap: 8pt; margin-bottom: 6pt; }
+
+  .card__num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 19pt; height: 19pt; border-radius: 50%;
+    background: #c9f45c; color: #071d12; font-size: 8.5pt; font-weight: 800;
+  }
+
+  .card h3 { font-size: 12pt; }
+
+  .tag {
+    margin-left: auto; padding: 2pt 8pt; border-radius: 99pt;
+    background: #c9f45c; color: #071d12;
+    font-size: 7pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  .pros { display: flex; flex-wrap: wrap; gap: 3pt 14pt; font-size: 9pt; margin-top: 4pt; }
+  .pros span { color: #2b7a4f; }
+  .pros .minus { color: #8a5a00; }
+
+  pre {
+    margin: 6pt 0 8pt;
+    padding: 9pt 11pt;
+    border-radius: 8pt;
+    background: #f5f8f0;
+    border: 1pt solid #dfe7d7;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9pt;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9.2pt;
+    background: #f5f8f0;
+    padding: 0 3pt;
+    border-radius: 3pt;
+  }
+
+  .steps { margin: 0; padding-left: 15pt; }
+  .steps li { margin: 4pt 0; }
+
+  .note {
+    padding: 9pt 12pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 8pt 8pt 0;
+    background: #f5f8f0;
+    margin: 8pt 0;
+    break-inside: avoid;
+  }
+
+  .note p:last-child { margin-bottom: 0; }
+
+  .closing {
+    margin-top: 12pt;
+    padding: 13pt 16pt;
+    border-radius: 12pt;
+    background: #0d2b1d;
+    color: #fff;
+    break-inside: avoid;
+  }
+
+  .closing h3 { font-size: 12.5pt; margin-bottom: 5pt; }
+  .closing p { color: rgba(255,255,255,.78); font-size: 9.5pt; margin-bottom: 4pt; }
+  .closing b { color: #c9f45c; }
+
+  .footer {
+    margin-top: 14pt;
+    padding-top: 7pt;
+    border-top: 1pt solid #dfe7d7;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7a8a7e;
+  }
+
+  .footer b { color: #2b7a4f; }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="brand">
+      <span class="brand__mark">СЭП</span>
+      <span>
+        <span class="brand__name">Онлайн-школа гитары</span>
+        <span class="brand__sub">Студия экспериментальных проектов</span>
+      </span>
+    </div>
+    <h1>Размещение на hoster.by и связка с блогом</h1>
+    <p class="cover__lead">Второй сайт рядом с PHP-блогом: схема, загрузка и перелинковка в футере</p>
+    <p class="cover__meta">Инструкция для владельца сайта · декабрь 2026 · next-site</p>
+  </header>
+
+  <p>
+    Здесь два разных вопроса: как разместить статический сайт рядом с PHP-блогом на hoster.by
+    и как связать их ссылками в футере. Ниже — обе схемы, порядок загрузки и готовые фрагменты кода.
+  </p>
+
+  <div class="section-title">
+    <span class="section-title__num">01</span>
+    <h2>Две схемы размещения</h2>
+  </div>
+
+  <div class="card card--accent">
+    <div class="card__head">
+      <span class="card__num">А</span>
+      <h3>Основной домен — сайт, поддомен — блог</h3>
+      <span class="tag">рекомендую</span>
+    </div>
+    <pre>gitaramania.by        → новый сайт (статика из out/)
+blog.gitaramania.by   → PHP-блог (отдельная папка)</pre>
+    <p>
+      В панели hoster.by добавляете поддомен <b>blog</b>, указываете ему отдельную папку
+      (document root) и загружаете туда файлы блога.
+    </p>
+    <div class="pros">
+      <span>+ полная изоляция и свои .htaccess / index.php</span>
+      <span>+ статике PHP не нужен</span>
+      <span class="minus">− блог на поддомене (для SEO это нормально)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">Б</span>
+      <h3>Один домен, блог в подпапке</h3>
+    </div>
+    <pre>gitaramania.by/       → статика (содержимое out/)
+gitaramania.by/blog/  → PHP-блог</pre>
+    <p>
+      Блог загружается в папку <code>/blog</code>, статика — в корень. Текущий
+      <code>.htaccess</code> статики редиректит только старые адреса <code>/allModules/…</code>,
+      поэтому <code>/blog/</code> он не перехватит — конфликта не будет.
+    </p>
+    <div class="pros">
+      <span>+ всё на одном домене, ссылки «весомее»</span>
+      <span class="minus">− блог нужно настроить на работу из подпапки</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">02</span>
+    <h2>Порядок действий на hoster.by</h2>
+  </div>
+
+  <ol class="steps">
+    <li>Создать в панели сайт или поддомен, папку под него и отдельного FTP-пользователя.</li>
+    <li>Собрать проект: <code>npm run build</code> → в папке <code>out/</code> готовый сайт.
+        Загружать нужно <b>содержимое</b> <code>out/</code>, а не саму папку.</li>
+    <li>Не грузить на хостинг <code>node_modules</code>, <code>.next</code>, исходники —
+        только результат сборки.</li>
+    <li>Проверить <code>.htaccess</code> (он уже в сборке): <code>DirectoryIndex index.html</code>,
+        страница 404 и редиректы старых адресов работают только на Apache.</li>
+    <li>Включить SSL (Let's Encrypt в панели) и редирект на <code>https</code>.
+        Если блог останется на http, при переходах будет смешанный контент.</li>
+    <li>Блог: перенести файлы и базу (<code>mysqldump</code>), поправить конфиг
+        (хост, база, логин, пароль), права на <code>uploads</code>, версию PHP в панели.</li>
+  </ol>
+
+  <div class="note">
+    <p>
+      На виртуальном хостинге hoster.by обычно можно разместить несколько сайтов или поддоменов.
+      Уточните лимит площадок в своём тарифе — чаще всего это 2–5.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">03</span>
+    <h2>Связка в футере</h2>
+  </div>
+
+  <p>
+    Сейчас в футере сайта три направления и ссылки на блог нет. Сделать нужно с двух сторон.
+  </p>
+
+  <p><b>На новом сайте</b> — добавить пункт «Блог» в колонку «Направления», абсолютной ссылкой:</p>
+  <pre>&lt;li&gt;
+  &lt;a href="https://blog.gitaramania.by"&gt;
+    Блог &lt;span aria-hidden="true"&gt;→&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/li&gt;</pre>
+  <p>
+    Адрес лучше хранить в <code>content/site/info.yaml</code> полем
+    <code>meta.blog: https://blog.gitaramania.by</code>, чтобы потом не искать по коду.
+  </p>
+
+  <p><b>В PHP-блоге</b> — в <code>footer.php</code> темы добавить обратную ссылку:</p>
+  <pre>&lt;a href="https://gitaramania.by" class="footer-link"&gt;Основной сайт&lt;/a&gt;</pre>
+
+  <p>Так перелинковка будет двусторонней: из блога на сайт и с сайта в блог.</p>
+
+  <div class="section-title">
+    <span class="section-title__num">04</span>
+    <h2>Мелочи, которые экономят время</h2>
+  </div>
+
+  <ul>
+    <li>Ссылки между сайтами — только абсолютные (<code>https://…</code>), не относительные.</li>
+    <li>У статики и блога свои <code>sitemap.xml</code> и <code>robots.txt</code> — не копировать один в другой.</li>
+    <li>Если позже нужен «блог в том же дизайне», проще подтянуть шапку и футер отдельными include-файлами, чем переписывать тему.</li>
+    <li>После переезда проверить старые адреса: редиректы в <code>.htaccess</code> уже прописаны.</li>
+  </ul>
+
+  <div class="closing">
+    <h3>Что нужно, чтобы сделать связку</h3>
+    <p>Два адреса: <b>домен основного сайта</b> и <b>где будет блог</b> — поддомен blog.… или папка /blog/.</p>
+    <p>После этого добавим пункт «Блог» в футер и меню, подготовим .htaccess под выбранную схему и напишем точный список файлов для загрузки.</p>
+  </div>
+
+  <div class="footer">
+    <span><b>СЭП</b> · онлайн-школа гитары</span>
+    <span>Инструкция по размещению · next-site</span>
+  </div>
+
+</body>
+</html>

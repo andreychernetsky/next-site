@@ -1,0 +1,49 @@
+# Урок 2 модуля 21 — Диктанты 4–6.
+module: 21
+order: 2
+title: "Диктанты 4–6"
+tasks:
+  - id: d4
+    title: "Диктант 4"
+  - id: d5
+    title: "Диктант 5"
+  - id: d6
+    title: "Диктант 6"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 4"
+    id: d4
+  - type: audio
+    src: "/audio/module21/4.mp3"
+    title: "Аудиозапись диктанта 4"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module21/photoLes1/4.jpg"
+    alt: "Нотная запись диктанта 4"
+
+  - type: heading
+    text: "Диктант 5"
+    id: d5
+  - type: audio
+    src: "/audio/module21/5.mp3"
+    title: "Аудиозапись диктанта 5"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module21/photoLes1/5.jpg"
+    alt: "Нотная запись диктанта 5"
+
+  - type: heading
+    text: "Диктант 6"
+    id: d6
+  - type: audio
+    src: "/audio/module21/6.mp3"
+    title: "Аудиозапись диктанта 6"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module21/photoLes1/6.jpg"
+    alt: "Нотная запись диктанта 6"

@@ -1,0 +1,52 @@
+# Урок 1 модуля 18 — Диктанты 30–32. Диктанты модуля.
+module: 18
+order: 1
+title: "Диктанты 30–32"
+quote:
+  text: "Вы считаете, что я завишу от обстоятельств; но я сам создаю свои обстоятельства."
+  author: "Ралф Уолдо Эмерсон"
+tasks:
+  - id: d30
+    title: "Диктант 30"
+  - id: d31
+    title: "Диктант 31"
+  - id: d32
+    title: "Диктант 32"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 30"
+    id: d30
+  - type: audio
+    src: "/audio/module18/30.mp3"
+    title: "Аудиозапись диктанта 30"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module18/photoLes1/30.jpg"
+    alt: "Нотная запись диктанта 30"
+
+  - type: heading
+    text: "Диктант 31"
+    id: d31
+  - type: audio
+    src: "/audio/module18/31.mp3"
+    title: "Аудиозапись диктанта 31"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module18/photoLes1/31.jpg"
+    alt: "Нотная запись диктанта 31"
+
+  - type: heading
+    text: "Диктант 32"
+    id: d32
+  - type: audio
+    src: "/audio/module18/32.mp3"
+    title: "Аудиозапись диктанта 32"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module18/photoLes1/32.jpg"
+    alt: "Нотная запись диктанта 32"

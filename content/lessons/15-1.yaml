@@ -1,0 +1,47 @@
+module: 15
+order: 1
+title: "Диктанты 20–22"
+tasks:
+  - id: d20
+    title: "Диктант 20"
+  - id: d21
+    title: "Диктант 21"
+  - id: d22
+    title: "Диктант 22"
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 20"
+    id: d20
+  - type: audio
+    src: "/audio/module15/20.mp3"
+    title: "Аудиозапись диктанта 20"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/20.jpg"
+    alt: "Нотная запись диктанта 20"
+
+  - type: heading
+    text: "Диктант 21"
+    id: d21
+  - type: audio
+    src: "/audio/module15/21.mp3"
+    title: "Аудиозапись диктанта 21"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/21.jpg"
+    alt: "Нотная запись диктанта 21"
+
+  - type: heading
+    text: "Диктант 22"
+    id: d22
+  - type: audio
+    src: "/audio/module15/22.mp3"
+    title: "Аудиозапись диктанта 22"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/22.jpg"
+    alt: "Нотная запись диктанта 22"

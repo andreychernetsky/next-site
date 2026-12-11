@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Модуль 3, урок 1 — a-moll</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #0d2b1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 3pt 0; }
+
+  .cover {
+    position: relative;
+    padding: 20pt 22pt 18pt;
+    border-radius: 16pt;
+    background: #0d2b1d;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 12pt;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -70pt; top: -90pt;
+    width: 220pt; height: 220pt;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,244,92,.22), transparent 65%);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8pt; margin-bottom: 16pt; }
+
+  .brand__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28pt; height: 28pt; border-radius: 8pt;
+    background: #c9f45c; color: #071d12; font-size: 8pt; font-weight: 800;
+  }
+
+  .brand__name { font-size: 10pt; font-weight: 700; }
+  .brand__sub {
+    display: block; font-size: 7.5pt; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 1pt;
+  }
+
+  .eyebrow {
+    position: relative; z-index: 1;
+    font-size: 8.5pt; font-weight: 800; letter-spacing: .16em;
+    text-transform: uppercase; color: #c9f45c; margin-bottom: 6pt;
+  }
+
+  .cover h1 { position: relative; z-index: 1; font-size: 21pt; line-height: 1.06; max-width: 132mm; }
+  .cover__meta { position: relative; z-index: 1; margin-top: 12pt; font-size: 8.5pt; color: rgba(255,255,255,.55); }
+
+  .quote {
+    margin: 10pt 0 12pt;
+    padding: 9pt 13pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 8pt 8pt 0;
+    background: #f5f8f0;
+    break-inside: avoid;
+  }
+
+  .quote p { font-size: 11pt; font-weight: 600; margin-bottom: 3pt; }
+  .quote span { font-size: 9pt; color: #4d6b57; }
+
+  .tasks {
+    border: 1pt solid #dfe7d7;
+    border-radius: 12pt;
+    padding: 10pt 14pt;
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .tasks b { display: block; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #2b7a4f; margin-bottom: 5pt; }
+  .tasks ol { margin: 0; padding-left: 15pt; }
+  .tasks li { margin: 2pt 0; }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 8pt;
+    margin: 14pt 0 8pt; padding-bottom: 5pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-after: avoid;
+  }
+
+  .section-title__num { font-size: 8.5pt; font-weight: 800; letter-spacing: .14em; color: #2b7a4f; }
+  .section-title h2 { font-size: 15pt; }
+
+  figure {
+    margin: 6pt 0 10pt;
+    padding: 8pt;
+    border: 1pt solid #dfe7d7;
+    border-radius: 10pt;
+    background: #fff;
+    break-inside: avoid;
+  }
+
+  figure img { max-width: 100%; max-height: 100mm; width: auto; height: auto; display: block; margin: 0 auto; border-radius: 4pt; }
+  figcaption { margin-top: 5pt; font-size: 8pt; color: #6d7f73; }
+
+  .note {
+    padding: 9pt 12pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 8pt 8pt 0;
+    background: #f5f8f0;
+    margin: 8pt 0;
+    break-inside: avoid;
+  }
+
+  .footer {
+    margin-top: 14pt;
+    padding-top: 7pt;
+    border-top: 1pt solid #dfe7d7;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7a8a7e;
+  }
+
+  .footer b { color: #2b7a4f; }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="brand">
+      <span class="brand__mark">СЭП</span>
+      <span>
+        <span class="brand__name">Онлайн-школа гитары</span>
+        <span class="brand__sub">Студия экспериментальных проектов</span>
+      </span>
+    </div>
+    <div class="eyebrow">Модуль 03 · Урок 01</div>
+    <h1>Игра аккордовых цепочек на основе T, S, D в ля-миноре (a-moll)</h1>
+    <p class="cover__meta">Конспект урока · gitaramania.by</p>
+  </header>
+
+  <div class="quote">
+    <p>«Не профессия и не работа делают человека героем, а приложенные им усилия.»</p>
+    <span>Уолт Уитмен</span>
+  </div>
+
+  <div class="tasks">
+    <b>Задачи урока</b>
+    <ol>
+      <li>Гамма ля-минор (a-moll)</li>
+      <li>Главные ступени лада и трезвучия</li>
+      <li>Практика: аккордовая цепочка</li>
+      <li>Техники правой руки</li>
+    </ol>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">01</span>
+    <h2>Гамма ля-минор (a-moll)</h2>
+  </div>
+
+  <ul>
+    <li><strong>Гамма</strong> — это последовательный восходящий или нисходящий ряд звуков от тоники до тоники следующей октавы.</li>
+    <li>Ступени гаммы ля-минор: ля (I), си (II), до (III), ре (IV), ми (V), фа (VI), соль (VII), ля (I).</li>
+    <li>Буквенные обозначения нот: a, b, c, d, e, f, g, a.</li>
+  </ul>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/1.jpg" alt="Гамма ля-минор: ступени I–VII">
+    <figcaption>Гамма ля-минор: ступени I–VII</figcaption>
+  </figure>
+
+  <div class="section-title">
+    <span class="section-title__num">02</span>
+    <h2>Главные ступени лада и трезвучия</h2>
+  </div>
+
+  <p>В каждой тональности выделяют три главные ступени, от которых строятся основные аккорды:</p>
+  <ul>
+    <li><strong>Тоника (T / t)</strong> — I ступень (нота ля). Трезвучие: ля – до – ми, образует минорный аккорд <strong>Am</strong>.</li>
+    <li><strong>Субдоминанта (S)</strong> — IV ступень (нота ре). Трезвучие: ре – фа – ля, образует минорный аккорд <strong>Dm</strong>.</li>
+    <li><strong>Доминанта (D)</strong> — V ступень (нота ми). В гармоническом миноре VII ступень повышается (соль♯), поэтому трезвучие ми – соль♯ – си образует мажорный аккорд <strong>E</strong>.</li>
+  </ul>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/2.jpg" alt="Тоника, субдоминанта и доминанта в ля-миноре">
+    <figcaption>Тоника, субдоминанта и доминанта в ля-миноре</figcaption>
+  </figure>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/3.jpg" alt="Трезвучия на I, IV и V ступенях ля-минора">
+    <figcaption>Трезвучия на I, IV и V ступенях ля-минора</figcaption>
+  </figure>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/4.jpg" alt="Аккорды Am, Dm и E на грифе">
+    <figcaption>Аккорды Am, Dm и E на грифе</figcaption>
+  </figure>
+
+  <div class="section-title">
+    <span class="section-title__num">03</span>
+    <h2>Практика: аккордовая цепочка</h2>
+  </div>
+
+  <p>Для отработки смены аккордов и чувства гармонии используется следующая последовательность:</p>
+  <p><strong>Dm (IV) — Am (I) — Dm (IV) — E (V) — Am (I)</strong><br>
+  Субдоминанта → Тоника → Субдоминанта → Доминанта → Тоника</p>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/5.jpg" alt="Аккордовая цепочка Dm — Am — Dm — E — Am">
+    <figcaption>Аккордовая цепочка Dm — Am — Dm — E — Am</figcaption>
+  </figure>
+
+  <div class="section-title">
+    <span class="section-title__num">04</span>
+    <h2>Техники правой руки</h2>
+  </div>
+
+  <p>Аккордовую цепочку необходимо отработать с помощью базовых гитарных приёмов:</p>
+  <ul>
+    <li><strong>Перебор (арпеджио):</strong>
+      <ol>
+        <li>«Восьмёрка» (классический): Бас (6/5/4) – 3 – 2 – 3 – 1 – 3 – 2 – 3.</li>
+        <li>«Четвёрка» (с щипком): Бас (6/5/4) – 3 – (1 и 2 струны одновременно) – 3.</li>
+      </ol>
+      <p>Примечание: басовая струна выбирается в зависимости от аккорда: для E — 6-я, для Am — 5-я, для Dm — 4-я.</p>
+    </li>
+    <li><strong>Гитарный бой:</strong> схема ударов: Вниз (пауза) — Вниз — Вверх — Вниз — Вверх.</li>
+  </ul>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/6.jpg" alt="Перебор: первая схема">
+    <figcaption>Перебор: первая схема</figcaption>
+  </figure>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/7.jpg" alt="Перебор: вторая схема">
+    <figcaption>Перебор: вторая схема</figcaption>
+  </figure>
+
+  <figure>
+    <img src="http://127.0.0.1:4180/img/module3/photoLes1/8.jpg" alt="Бой: схема ударов вниз и вверх">
+    <figcaption>Бой: схема ударов вниз и вверх</figcaption>
+  </figure>
+
+  <div class="note">
+    <p>Практика: сыграйте цепочку Dm — Am — Dm — E — Am сначала перебором «восьмёрка»,
+    затем «четвёркой», после этого — боем. Следите за ровностью баса и сменой аккордов без пауз.</p>
+  </div>
+
+  <div class="footer">
+    <span><b>СЭП</b> · онлайн-школа гитары</span>
+    <span>Модуль 3 · урок 1 · a-moll</span>
+  </div>
+
+</body>
+</html>

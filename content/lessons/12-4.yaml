@@ -1,0 +1,24 @@
+# Урок 4 модуля 12 — Диктант 19. Диктанты модуля.
+module: 12
+order: 4
+title: "Диктант 19"
+tasks:
+  - id: d19
+    title: "Диктант 19"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 19"
+    id: d19
+  - type: audio
+    src: "/audio/module12/19.mp3"
+    title: "Аудиозапись диктанта 19"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/19.jpg"
+    alt: "Нотная запись диктанта 19"
+

@@ -1,0 +1,340 @@
+# Схема редактирования сайта в Pages CMS (app.pagescms.org).
+# Файл лежит в корне репозитория; все правки формы сохраняются в Git.
+
+media:
+  - name: images
+    label: Изображения
+    input: public/img
+    output: /img
+    categories: [image]
+    rename: safe
+  - name: audio
+    label: Аудио
+    input: public/audio
+    output: /audio
+    categories: [audio]
+    rename: safe
+  - name: documents
+    label: Документы
+    input: public/files
+    output: /files
+    categories: [document]
+    rename: safe
+
+content:
+  - name: site
+    label: Страница «О курсе»
+    type: file
+    path: content/site/info.yaml
+    format: yaml
+    fields:
+      - name: meta
+        label: Основное
+        type: object
+        fields:
+          - name: title
+            label: Название сайта
+            type: string
+          - name: subtitle
+            label: Подзаголовок
+            type: string
+          - name: studio
+            label: Студия
+            type: string
+          - name: site
+            label: Сайт студии
+            type: string
+          - name: community
+            label: Сообщество (ВКонтакте)
+            type: string
+          - name: youtube
+            label: YouTube
+            type: string
+          - name: telegram
+            label: Telegram
+            type: string
+          - name: phone
+            label: Телефон для показа
+            type: string
+          - name: phoneRaw
+            label: Телефон для ссылки
+            type: string
+          - name: city
+            label: Город
+            type: string
+
+      - name: hero
+        label: Первый экран
+        type: object
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: subtitle
+            label: Подзаголовок
+            type: string
+          - name: lead
+            label: Описание
+            type: text
+
+      - name: directions
+        label: Направления (слайдер)
+        type: object
+        list: true
+        fields:
+          - name: num
+            label: Номер
+            type: string
+          - name: title
+            label: Название
+            type: string
+          - name: text
+            label: Текст
+            type: text
+          - name: href
+            label: Ссылка
+            type: string
+
+      - name: about
+        label: Блок «О курсе»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: items
+            label: Пункты списка
+            type: string
+            list: true
+
+      - name: audience
+        label: «Для кого»
+        type: object
+        list: true
+        fields:
+          - name: tag
+            label: Метка
+            type: string
+          - name: title
+            label: Заголовок
+            type: string
+          - name: text
+            label: Текст
+            type: text
+
+      - name: cta
+        label: Блок «Запись»
+        type: object
+        fields:
+          - name: title
+            label: Заголовок
+            type: string
+          - name: text
+            label: Текст
+            type: text
+
+  - name: modules
+    label: Модули
+    type: collection
+    path: content/modules
+    format: yaml
+    filename:
+      template: "{fields.number}.yaml"
+      field: create
+    view:
+      fields: [number, title, plannedLessons]
+      primary: title
+      sort: [number]
+      default:
+        sort: number
+        order: asc
+    fields:
+      - name: number
+        label: Номер
+        type: number
+      - name: title
+        label: Название
+        type: string
+      - name: plannedLessons
+        label: Уроков по программе
+        type: number
+      - name: summary
+        label: Описание
+        type: text
+      - name: topics
+        label: Темы
+        type: string
+        list: true
+
+  - name: lessons
+    label: Уроки
+    type: collection
+    path: content/lessons
+    format: yaml
+    filename:
+      template: "{fields.module}-{fields.order}.yaml"
+      field: create
+    view:
+      fields: [module, order, title]
+      primary: title
+      search: [title]
+      sort: [module, order]
+      default:
+        sort: module
+        order: asc
+    fields:
+      - name: module
+        label: Модуль
+        type: number
+      - name: order
+        label: Номер урока
+        type: number
+      - name: title
+        label: Название урока
+        type: string
+
+      - name: quote
+        label: Цитата
+        type: object
+        required: false
+        fields:
+          - name: text
+            label: Текст цитаты
+            type: text
+          - name: author
+            label: Автор
+            type: string
+            required: false
+
+      - name: tasks
+        label: Задачи урока
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Якорь
+            type: string
+            description: Совпадает с id заголовка в блоках, чтобы задача вела к нужному месту.
+          - name: title
+            label: Задача
+            type: string
+
+      - name: blocks
+        label: Содержание урока
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: heading
+            label: Заголовок
+            fields:
+              - name: text
+                label: Текст
+                type: string
+              - name: id
+                label: Якорь
+                type: string
+                required: false
+                description: Например les1 — на него ссылается задача урока.
+
+          - name: text
+            label: Текст
+            fields:
+              - name: html
+                label: Абзац
+                type: text
+
+          - name: image
+            label: Изображение
+            fields:
+              - name: src
+                label: Файл
+                type: image
+                options:
+                  media: images
+              - name: alt
+                label: Описание для незрячих
+                type: string
+                description: Коротко, что изображено — например «Схема длительностей нот».
+
+          - name: audio
+            label: Аудио
+            fields:
+              - name: src
+                label: Файл
+                type: file
+                options:
+                  media: audio
+                  categories: [audio]
+              - name: title
+                label: Подпись
+                type: string
+                required: false
+
+          - name: file
+            label: Файл для скачивания
+            fields:
+              - name: href
+                label: Файл
+                type: file
+                options:
+                  media: documents
+                  categories: [document]
+              - name: label
+                label: Подпись ссылки
+                type: string
+
+          - name: answer
+            label: Аккордеон «проверить ответ»
+            fields:
+              - name: title
+                label: Заголовок аккордеона
+                type: string
+              - name: src
+                label: Картинка с ответом
+                type: file
+                options:
+                  media: images
+                  categories: [image]
+              - name: alt
+                label: Описание для незрячих
+                type: string
+              - name: text
+                label: Пояснение
+                type: text
+                required: false
+
+          - name: quiz
+            label: Вопросы и проверка ответа
+            fields:
+              - name: title
+                label: Заголовок блока
+                type: string
+                required: false
+                description: По умолчанию «Проверьте себя».
+              - name: items
+                label: Вопросы
+                type: object
+                list: true
+                fields:
+                  - name: q
+                    label: Вопрос или заголовок аккордеона
+                    type: string
+                  - name: a
+                    label: Ответ
+                    type: text
+                    required: false
+                  - name: image
+                    label: Картинка к ответу
+                    type: object
+                    required: false
+                    fields:
+                      - name: src
+                        label: Файл
+                        type: file
+                        options:
+                          media: images
+                          categories: [image]
+                      - name: alt
+                        label: Описание для незрячих
+                        type: string

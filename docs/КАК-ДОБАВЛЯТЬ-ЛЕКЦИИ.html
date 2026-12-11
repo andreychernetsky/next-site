@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как добавлять лекции на сайт</title>
+<style>
+  @page {
+    size: A4;
+    margin: 12mm 12mm 12mm;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #0d2b1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 3pt 0; }
+
+  .cover {
+    position: relative;
+    padding: 20pt 22pt 18pt;
+    border-radius: 16pt;
+    background: #0d2b1d;
+    color: #ffffff;
+    overflow: hidden;
+    margin-bottom: 13pt;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -70pt;
+    top: -80pt;
+    width: 220pt;
+    height: 220pt;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 244, 92, 0.22), transparent 65%);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+    margin-bottom: 22pt;
+  }
+
+  .brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28pt;
+    height: 28pt;
+    border-radius: 8pt;
+    background: #c9f45c;
+    color: #071d12;
+    font-size: 8pt;
+    font-weight: 800;
+  }
+
+  .brand__name {
+    font-size: 10pt;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .brand__sub {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 1pt;
+  }
+
+  .cover h1 {
+    position: relative;
+    z-index: 1;
+    font-size: 23pt;
+    line-height: 1.05;
+    max-width: 125mm;
+  }
+
+  .cover__lead {
+    position: relative;
+    z-index: 1;
+    margin: 10pt 0 0;
+    max-width: 120mm;
+    font-size: 11pt;
+    color: #c9f45c;
+    font-weight: 600;
+  }
+
+  .cover__meta {
+    position: relative;
+    z-index: 1;
+    margin-top: 18pt;
+    font-size: 8.5pt;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .callout {
+    padding: 9pt 13pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 10pt 10pt 0;
+    background: #f5f8f0;
+    margin-bottom: 11pt;
+  }
+
+  .callout__label {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #2b7a4f;
+    margin-bottom: 4pt;
+  }
+
+  .callout p:last-child { margin-bottom: 0; }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+    margin: 12pt 0 7pt;
+    padding-bottom: 5pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-after: avoid;
+  }
+
+  .section-title__num {
+    font-size: 8.5pt;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #2b7a4f;
+  }
+
+  .section-title h2 { font-size: 15pt; }
+
+  .option {
+    border: 1pt solid #dfe7d7;
+    border-radius: 12pt;
+    padding: 11pt 13pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+
+  .option--accent {
+    border-color: #c9f45c;
+    background: #fbfdf6;
+  }
+
+  .option__head {
+    display: flex;
+    align-items: center;
+    gap: 9pt;
+    margin-bottom: 7pt;
+  }
+
+  .option__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 20pt;
+    height: 20pt;
+    border-radius: 50%;
+    background: #c9f45c;
+    color: #071d12;
+    font-size: 8.5pt;
+    font-weight: 800;
+  }
+
+  .option h3 {
+    font-size: 12pt;
+    line-height: 1.2;
+  }
+
+  .option__tag {
+    margin-left: auto;
+    padding: 2pt 8pt;
+    border-radius: 99pt;
+    background: #c9f45c;
+    color: #071d12;
+    font-size: 7pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .option p { margin-bottom: 6pt; }
+  .option p:last-child { margin-bottom: 0; }
+
+  .pros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt 14pt;
+    font-size: 9pt;
+    margin-top: 4pt;
+  }
+
+  .pros span { color: #2b7a4f; }
+  .cons span { color: #8a5a00; }
+
+  .pros b, .cons b { font-weight: 700; }
+
+  .pros .pros__plus, .pros .pros__minus {
+    display: inline-block;
+    width: 10pt;
+    font-weight: 800;
+  }
+
+  .grid2 {
+    display: flex;
+    gap: 8pt;
+    margin-bottom: 8pt;
+  }
+
+  .grid2 > div {
+    flex: 1;
+    padding: 10pt 12pt;
+    border-radius: 10pt;
+    background: #f5f8f0;
+    border: 1pt solid #dfe7d7;
+    break-inside: avoid;
+  }
+
+  .grid2 h3 {
+    font-size: 9.5pt;
+    margin-bottom: 3pt;
+  }
+
+  .grid2 p { font-size: 9pt; margin: 0; color: #566659; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  th {
+    text-align: left;
+    font-size: 7.5pt;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #566659;
+    padding: 6pt 8pt;
+    border-bottom: 1pt solid #c9d6bf;
+  }
+
+  td {
+    padding: 7pt 8pt;
+    border-bottom: 1pt solid #dfe7d7;
+    vertical-align: top;
+  }
+
+  td:first-child { font-weight: 600; }
+
+  .faq {
+    border-top: 1pt solid #dfe7d7;
+  }
+
+  .faq__item {
+    padding: 7pt 0;
+    border-bottom: 1pt solid #dfe7d7;
+    break-inside: avoid;
+  }
+
+  .faq__q {
+    font-weight: 700;
+    margin-bottom: 2pt;
+  }
+
+  .faq__q::before {
+    content: "?";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12pt;
+    height: 12pt;
+    margin-right: 6pt;
+    border-radius: 50%;
+    background: #c9f45c;
+    color: #071d12;
+    font-size: 8pt;
+  }
+
+  .faq__a { margin: 0; color: #3f5045; }
+
+  .footer {
+    margin-top: 18pt;
+    padding-top: 8pt;
+    border-top: 1pt solid #dfe7d7;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7a8a7e;
+  }
+
+  .footer b { color: #2b7a4f; }
+
+  .page-break { break-before: page; }
+
+  .checklist {
+    margin: 0 0 10pt;
+    padding: 0;
+    list-style: none;
+  }
+
+  .checklist li {
+    position: relative;
+    padding: 6pt 0 6pt 22pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-inside: avoid;
+  }
+
+  .checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7.5pt;
+    width: 11pt;
+    height: 11pt;
+    border: 1.2pt solid #2b7a4f;
+    border-radius: 3pt;
+  }
+
+  .closing {
+    margin-top: 12pt;
+    padding: 16pt 20pt;
+    border-radius: 14pt;
+    background: #0d2b1d;
+    color: #ffffff;
+    break-inside: avoid;
+  }
+
+  .closing h3 {
+    font-size: 13pt;
+    margin-bottom: 8pt;
+  }
+
+  .closing__steps {
+    display: flex;
+    gap: 14pt;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .closing__steps li {
+    flex: 1;
+    font-size: 9pt;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .closing__steps b {
+    display: block;
+    margin-bottom: 3pt;
+    color: #c9f45c;
+    font-size: 8pt;
+    letter-spacing: 0.1em;
+  }
+
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="brand">
+      <span class="brand__mark">СЭП</span>
+      <span>
+        <span class="brand__name">Онлайн-школа гитары</span>
+        <span class="brand__sub">Студия экспериментальных проектов</span>
+      </span>
+    </div>
+    <h1>Как добавлять лекции на сайт</h1>
+    <p class="cover__lead">Инструкция и описание задачи: три способа публикации без программирования</p>
+    <p class="cover__meta">Для владельца сайта · декабрь 2026 · next-site</p>
+  </header>
+
+  <div class="callout">
+    <span class="callout__label">Задача</span>
+    <p>
+      Регулярно публиковать новые лекции на сайте, не разбираясь в коде. Сейчас каждая лекция —
+      это страница с текстом, нотными примерами и аудио: материалы приходят в docx, картинки нужно
+      вырезать, текст разложить по блокам, а сайт пересобрать.
+    </p>
+    <p>
+      Ниже — три способа это делать: от «прислать файл и забыть» до полноценной админки в браузере.
+      Все они работают с одним и тем же сайтом, поэтому можно начать с простого и перейти к
+      самостоятельному, когда будет удобно.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">01</span>
+    <h2>Три способа публикации</h2>
+  </div>
+
+  <article class="option">
+    <div class="option__head">
+      <span class="option__num">1</span>
+      <h3>Прислать лекцию мне</h3>
+    </div>
+    <p>
+      Вы кладёте файл <b>.docx</b> в папку «лекции» и пишете: «модуль 4, урок 1, цитата такая-то».
+      Я переношу текст, вырезаю картинки, собираю урок и выкладываю на сайт.
+    </p>
+    <div class="pros">
+      <span><b class="pros__plus">+</b> ничего не нужно осваивать</span>
+      <span class="cons"><b class="pros__minus">−</b> зависит от моего времени</span>
+    </div>
+  </article>
+
+  <article class="option option--accent">
+    <div class="option__head">
+      <span class="option__num">2</span>
+      <h3>Кнопка «Импорт лекции»</h3>
+      <span class="option__tag">рекомендую</span>
+    </div>
+    <p>На рабочем столе появляется ярлык. Вы перетаскиваете на него файл лекции и отвечаете на три вопроса:</p>
+    <ol>
+      <li>Номер модуля (например, 5) и номер урока (обычно 1).</li>
+      <li>Цитата и автор — или пропускаете, если цитаты нет.</li>
+      <li>Нажимаете Enter.</li>
+    </ol>
+    <p>
+      Программа сама вырезает картинки в нужную папку, собирает урок и пересобирает сайт.
+      Дальше — публикация одной командой.
+    </p>
+    <div class="pros">
+      <span><b class="pros__plus">+</b> ваши лекции уже в docx — перенос занимает секунды</span>
+      <span class="cons"><b class="pros__minus">−</b> работает на этом компьютере</span>
+    </div>
+  </article>
+
+  <article class="option">
+    <div class="option__head">
+      <span class="option__num">3</span>
+      <h3>Админка в браузере (Pages CMS)</h3>
+    </div>
+    <p>Полноценное редактирование сайта из браузера — без файлов и программ.</p>
+    <p><b>Что настроить один раз:</b></p>
+    <ol>
+      <li>Аккаунт GitHub (бесплатно) и репозиторий с проектом next-site.</li>
+      <li>FTP-доступ к hoster.by: сервер, логин, пароль, папка сайта — они вписываются в настройки
+          репозитория (Settings → Secrets and variables → Actions).</li>
+      <li>Вход на app.pagescms.org через GitHub и подключение репозитория. Формы появятся сами.</li>
+    </ol>
+    <p><b>Как добавить урок:</b> «Уроки» → «New» → заполнить модуль, номер, название, цитату,
+       задачи и блоки (заголовок, картинка, текст, аудио, PDF, вопросы) → Save. Через 2–3 минуты
+       сайт обновится сам.</p>
+    <div class="pros">
+      <span><b class="pros__plus">+</b> любые правки из браузера</span>
+      <span class="cons"><b class="pros__minus">−</b> docx не импортирует, картинки — вручную, 10–15 минут на лекцию</span>
+    </div>
+  </article>
+
+  <div class="section-title">
+    <span class="section-title__num">02</span>
+    <h2>Что выбрать</h2>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <h3>Лекции</h3>
+      <p>Вариант 2: конвертация docx в один клик — быстрее всего для ваших материалов.</p>
+    </div>
+    <div>
+      <h3>Мелкие правки</h3>
+      <p>Вариант 3: цитата, текст, телефон, ссылка — прямо из браузера.</p>
+    </div>
+  </div>
+  <p style="font-size:9pt;color:#566659">
+    Способы не конфликтуют: все они пишут в одни и те же файлы сайта, поэтому их можно совмещать.
+  </p>
+
+  <div class="section-title">
+    <span class="section-title__num">03</span>
+    <h2>Что потребуется для настройки</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Что</th><th>Зачем</th><th>Где взять</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Аккаунт GitHub</td><td>хранилище проекта и автосборка</td><td>github.com, регистрация бесплатная</td></tr>
+      <tr><td>FTP-доступ hoster.by</td><td>выкладка готового сайта</td><td>панель управления хостингом</td></tr>
+      <tr><td>30–40 минут</td><td>первичная настройка</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <section>
+  <div class="section-title">
+    <span class="section-title__num">04</span>
+    <h2>Частые вопросы</h2>
+  </div>
+
+  <div class="faq">
+    <div class="faq__item">
+      <p class="faq__q">Куда попадают картинки?</p>
+      <p class="faq__a">В public/img/module&lt;номер&gt;/photoLes&lt;номер&gt;, в уроке на них ссылаются
+        по путям вида /img/module4/photoLes1/3.jpg.</p>
+    </div>
+    <div class="faq__item">
+      <p class="faq__q">Можно ли ошибиться с номером модуля?</p>
+      <p class="faq__a">Да, тогда урок появится в другом модуле. Исправить можно в админке или
+        попросить меня — это одна строка.</p>
+    </div>
+    <div class="faq__item">
+      <p class="faq__q">Как откатить неудачную правку?</p>
+      <p class="faq__a">Все изменения хранятся в GitHub: историю можно открыть и вернуть
+        предыдущую версию.</p>
+    </div>
+    <div class="faq__item">
+      <p class="faq__q">Сайт не обновился после сохранения</p>
+      <p class="faq__a">Сборка занимает 2–3 минуты. Если дольше — проверьте в GitHub раздел Actions:
+        там видно, на каком шаге остановилось.</p>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">05</span>
+    <h2>Чек-лист после публикации</h2>
+  </div>
+
+  <ul class="checklist">
+    <li>Урок появился в списке нужного модуля.</li>
+    <li>Первый урок отмечен «Открыт ✓», остальные — с замком.</li>
+    <li>Картинки, аудио и аккордеон проверки ответа открываются.</li>
+    <li>Цитата и автор отображаются.</li>
+    <li>Страница /modules/&lt;номер&gt;/&lt;урок&gt;/ открывается.</li>
+    <li>Сборка прошла без ошибок.</li>
+  </ul>
+
+  <div class="closing">
+    <h3>Что дальше</h3>
+    <ul class="closing__steps">
+      <li><b>1 · СЕЙЧАС</b>Пришлите следующую лекцию — перенесу её на сайт.</li>
+      <li><b>2 · НЕДЕЛЯ</b>Настроим импортёр — публикация лекции в один клик.</li>
+      <li><b>3 · ПО ЖЕЛАНИЮ</b>Подключим админку — правки текстов из браузера.</li>
+    </ul>
+  </div>
+  </section>
+
+  <div class="footer">
+    <span><b>СЭП</b> · онлайн-школа гитары</span>
+    <span>Инструкция по добавлению лекций · next-site/docs</span>
+  </div>
+
+</body>
+</html>

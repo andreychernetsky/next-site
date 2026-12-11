@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как добавить лекцию на сайт</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #0d2b1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 3pt 0; }
+
+  .cover {
+    position: relative;
+    padding: 20pt 22pt 18pt;
+    border-radius: 16pt;
+    background: #0d2b1d;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 13pt;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -70pt; top: -90pt;
+    width: 220pt; height: 220pt;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,244,92,.22), transparent 65%);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8pt; margin-bottom: 18pt; }
+
+  .brand__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28pt; height: 28pt; border-radius: 8pt;
+    background: #c9f45c; color: #071d12; font-size: 8pt; font-weight: 800;
+  }
+
+  .brand__name { font-size: 10pt; font-weight: 700; }
+  .brand__sub {
+    display: block; font-size: 7.5pt; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 1pt;
+  }
+
+  .cover h1 { position: relative; z-index: 1; font-size: 23pt; line-height: 1.05; max-width: 128mm; }
+  .cover__lead { position: relative; z-index: 1; margin: 9pt 0 0; font-size: 11pt; color: #c9f45c; font-weight: 600; max-width: 125mm; }
+  .cover__meta { position: relative; z-index: 1; margin-top: 14pt; font-size: 8.5pt; color: rgba(255,255,255,.55); }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 8pt;
+    margin: 13pt 0 7pt; padding-bottom: 5pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-after: avoid;
+  }
+
+  .section-title__num { font-size: 8.5pt; font-weight: 800; letter-spacing: .14em; color: #2b7a4f; }
+  .section-title h2 { font-size: 14.5pt; }
+
+  .card {
+    border: 1pt solid #dfe7d7;
+    border-radius: 12pt;
+    padding: 11pt 13pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+
+  .card--accent { border-color: #c9f45c; background: #fbfdf6; }
+
+  .card__head { display: flex; align-items: center; gap: 8pt; margin-bottom: 6pt; }
+
+  .card__num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 19pt; height: 19pt; border-radius: 50%;
+    background: #c9f45c; color: #071d12; font-size: 8.5pt; font-weight: 800;
+  }
+
+  .card h3 { font-size: 12pt; }
+
+  .tag {
+    margin-left: auto; padding: 2pt 8pt; border-radius: 99pt;
+    background: #c9f45c; color: #071d12;
+    font-size: 7pt; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  pre {
+    margin: 6pt 0 8pt;
+    padding: 8pt 10pt;
+    border-radius: 8pt;
+    background: #f5f8f0;
+    border: 1pt solid #dfe7d7;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 8.3pt;
+    line-height: 1.32;
+    white-space: pre-wrap;
+    break-inside: auto;
+  }
+
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9.2pt;
+    background: #f5f8f0;
+    padding: 0 3pt;
+    border-radius: 3pt;
+  }
+
+  .steps { margin: 0; padding-left: 15pt; }
+  .steps li { margin: 4pt 0; }
+
+  .note {
+    padding: 9pt 12pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 8pt 8pt 0;
+    background: #f5f8f0;
+    margin: 8pt 0;
+    break-inside: avoid;
+  }
+
+  .note p:last-child { margin-bottom: 0; }
+
+  .closing {
+    margin-top: 12pt;
+    padding: 13pt 16pt;
+    border-radius: 12pt;
+    background: #0d2b1d;
+    color: #fff;
+    break-inside: avoid;
+  }
+
+  .closing h3 { font-size: 12.5pt; margin-bottom: 5pt; }
+  .closing p { color: rgba(255,255,255,.78); font-size: 9.5pt; margin-bottom: 4pt; }
+  .closing b { color: #c9f45c; }
+
+  .footer {
+    margin-top: 14pt;
+    padding-top: 7pt;
+    border-top: 1pt solid #dfe7d7;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7a8a7e;
+  }
+
+  .footer b { color: #2b7a4f; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 5pt 0 8pt;
+    break-inside: avoid;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 5pt 7pt;
+    border-bottom: 1pt solid #e6ece0;
+  }
+
+  th { color: #2b7a4f; font-weight: 700; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+
+  .bad { color: #a33b2a; font-weight: 700; }
+  .good { color: #2b7a4f; font-weight: 700; }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="brand">
+      <span class="brand__mark">СЭП</span>
+      <span>
+        <span class="brand__name">Онлайн-школа гитары</span>
+        <span class="brand__sub">Студия экспериментальных проектов</span>
+      </span>
+    </div>
+    <h1>Как добавить лекцию на сайт</h1>
+    <p class="cover__lead">Практика по модулю 15: диктанты 20–29</p>
+    <p class="cover__meta">Инструкция по итогам переписки · декабрь 2026 · next-site</p>
+  </header>
+
+  <p>
+    Короткий путь: подготовить аудио и схемы, создать YAML-файл урока, собрать сайт и проверить.
+    Ниже — шаги, которые мы прошли на модуле 15, и ошибки, на которых спотыкались.
+  </p>
+
+  <div class="section-title">
+    <span class="section-title__num">01</span>
+    <h2>Что понадобится</h2>
+  </div>
+
+  <div class="card card--accent">
+    <div class="card__head">
+      <span class="card__num">1</span>
+      <h3>Три вещи на одну лекцию</h3>
+    </div>
+    <ul>
+      <li><b>Аудио</b> — mp3-записи диктантов, по одной на диктант.</li>
+      <li><b>Схемы ответов</b> — нотные строки, по одной картинке на диктант.</li>
+      <li><b>Файл урока</b> — YAML в <code>content/lessons</code>, который связывает аудио и картинки с задачами.</li>
+    </ul>
+    <p>
+      Для модуля 15 это десять записей <code>1Klass-Yrok20.mp3</code> … <code>1Klass-Yrok29.mp3</code>
+      и страница PDF <code>20_29.pdf</code> с десятью нотными строками.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">02</span>
+    <h2>Шаг 1. Подготовить аудио</h2>
+  </div>
+
+  <p>
+    Файлы копируются в <code>next-site/public/audio/module15</code>. Удобно сразу переименовать
+    их по номеру диктанта — тогда в YAML будет короткий путь <code>20.mp3</code>:
+  </p>
+
+  <pre>$src = 'E:\Артем\материалы для ОнлайнШклолы\лекции\module15'
+$dst = 'E:\Артем\материалы для ОнлайнШклолы\next-site\public\audio\module15'
+New-Item -ItemType Directory -Path $dst -Force | Out-Null
+20..29 | ForEach-Object { Copy-Item "$src\1Klass-Yrok$_.mp3" "$dst\$_.mp3" }
+Get-ChildItem $dst | Select-Object Name</pre>
+
+  <div class="note">
+    <p>
+      Если оставить исходные имена, ничего не сломается — просто в YAML в поле <code>src</code>
+      нужно писать <code>/audio/module15/1Klass-Yrok20.mp3</code>. Главное, чтобы имя в YAML
+      совпадало с файлом.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">03</span>
+    <h2>Шаг 2. Подготовить схемы ответов</h2>
+  </div>
+
+  <p>
+    Каждая строка из PDF сохраняется отдельной картинкой с номером диктанта:
+    <code>20.jpg</code>, <code>21.jpg</code> … <code>29.jpg</code> в папку
+    <code>next-site/public/img/module15/photoLes1</code>.
+  </p>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">!</span>
+      <h3>Две частые ошибки</h3>
+    </div>
+    <ul>
+      <li>Картинки лежат в корне <code>module15</code>, а в YAML указан путь с <code>photoLes1</code> — схема не найдётся.</li>
+      <li>Сам PDF положили в <code>public</code> — он попадёт на сайт. Его место в <code>лекции</code>.</li>
+    </ul>
+    <p>
+      Проверка простая: путь в YAML после <code>/img/</code> должен буквально повторять путь к файлу
+      внутри <code>public</code>.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">04</span>
+    <h2>Шаг 3. Создать файл урока</h2>
+  </div>
+
+  <p>
+    В <code>content/lessons</code> создаётся файл <code>15-1.yaml</code> (UTF-8, расширение
+    <code>.yaml</code>). Каждый урок — три диктанта: 20–22, 23–25, 26–28 и отдельный 29.
+  </p>
+
+  <p><b>Правило отступов:</b> два пробела — элемент списка, четыре — его поля.</p>
+
+  <pre>blocks:            ← 0 пробелов
+  - type: text     ← 2 пробела (элемент списка)
+    html: ...      ← 4 пробела (поле элемента)
+  - type: heading  ← снова 2
+    text: ...      ← снова 4</pre>
+
+  <p>Готовый файл на первые три диктанта:</p>
+
+  <pre>module: 15
+order: 1
+title: "Диктанты 20–22"
+tasks:
+  - id: d20
+    title: "Диктант 20"
+  - id: d21
+    title: "Диктант 21"
+  - id: d22
+    title: "Диктант 22"
+blocks:
+  - type: text
+    html: &gt;-
+      &lt;p&gt;Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.&lt;/p&gt;
+
+  - type: heading
+    text: "Диктант 20"
+    id: d20
+  - type: audio
+    src: "/audio/module15/20.mp3"
+    title: "Аудиозапись диктанта 20"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/20.jpg"
+    alt: "Нотная запись диктанта 20"
+
+  - type: heading
+    text: "Диктант 21"
+    id: d21
+  - type: audio
+    src: "/audio/module15/21.mp3"
+    title: "Аудиозапись диктанта 21"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/21.jpg"
+    alt: "Нотная запись диктанта 21"
+
+  - type: heading
+    text: "Диктант 22"
+    id: d22
+  - type: audio
+    src: "/audio/module15/22.mp3"
+    title: "Аудиозапись диктанта 22"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module15/photoLes1/22.jpg"
+    alt: "Нотная запись диктанта 22"</pre>
+
+  <div class="section-title">
+    <span class="section-title__num">05</span>
+    <h2>Шаг 4. Остальные уроки</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Файл</th><th>order</th><th>Название</th><th>Диктанты</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>15-1.yaml</td><td>1</td><td>Диктанты 20–22</td><td>20, 21, 22</td></tr>
+      <tr><td>15-2.yaml</td><td>2</td><td>Диктанты 23–25</td><td>23, 24, 25</td></tr>
+      <tr><td>15-3.yaml</td><td>3</td><td>Диктанты 26–28</td><td>26, 27, 28</td></tr>
+      <tr><td>15-4.yaml</td><td>4</td><td>Диктант 29</td><td>29</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    Копия файла меняется в четырёх местах: <code>order</code>, <code>title</code>, номера
+    <code>id: dNN</code> и пути к аудио и картинке. В <code>15-4</code> остаётся один блок.
+  </p>
+
+  <div class="section-title">
+    <span class="section-title__num">06</span>
+    <h2>Шаг 5. Собрать и проверить</h2>
+  </div>
+
+  <pre>cd "E:\Артем\материалы для ОнлайнШклолы\next-site"
+&amp; "C:\Program Files\nodejs\npm.cmd" run build</pre>
+
+  <p>Затем локальный сервер и страница модуля:</p>
+
+  <pre>python -m http.server 4180 --bind 127.0.0.1 --directory out
+http://127.0.0.1:4180/modules/15/</pre>
+
+  <ul>
+    <li>в модуле 15 четыре урока, первый отмечен «Открыт»;</li>
+    <li>в уроке 15-1 три диктанта: плеер и кнопка «Проверить ответ»;</li>
+    <li>схема открывается на весь экран;</li>
+    <li>модуль 15 больше не «в разработке» — появился в программе и меню.</li>
+  </ul>
+
+  <div class="section-title">
+    <span class="section-title__num">07</span>
+    <h2>Ошибки, на которых мы спотыкались</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Как было</th><th>В чём проблема</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="bad">module:15</td><td>Нет пробела после двоеточия — YAML не читается.</td></tr>
+      <tr><td class="bad">title:"…"</td><td>То же самое: нужен пробел после двоеточия.</td></tr>
+      <tr><td class="bad">-id:d20</td><td>Нет пробелов после дефиса и двоеточия.</td></tr>
+      <tr><td class="bad">title без отступа</td><td>Становится вторым корневым ключом → <code>DUPLICATE_KEY</code>.</td></tr>
+      <tr><td class="bad">id: d20 у всех</td><td>Повторяющиеся id у 21 и 22.</td></tr>
+      <tr><td class="bad">21.mp3</td><td>Файл называется <code>1Klass-Yrok21.mp3</code> — 404.</td></tr>
+      <tr><td class="bad">photoLes1/21.jpg</td><td>Картинка лежит в корне <code>module15</code> — схема не находится.</td></tr>
+      <tr><td class="bad">- type:text</td><td>Нет пробела после двоеточия — блок не распознан.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="closing">
+    <h3>Короткий чек-лист</h3>
+    <p><b>1.</b> Аудио на месте, имена в YAML совпадают с файлами.</p>
+    <p><b>2.</b> Схемы 20–29 лежат там же, где указано в YAML.</p>
+    <p><b>3.</b> После каждого двоеточия — пробел; элементы списка на одном уровне.</p>
+    <p><b>4.</b> Сборка проходит, модуль 15 открывается, урок 1 доступен.</p>
+  </div>
+
+  <div class="footer">
+    <span><b>СЭП</b> · онлайн-школа гитары</span>
+    <span>Как добавить лекцию · next-site</span>
+  </div>
+
+</body>
+</html>

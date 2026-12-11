@@ -1,0 +1,50 @@
+# Урок 2 модуля 12 — Диктанты 13–15. Диктанты модуля.
+module: 12
+order: 2
+title: "Диктанты 13–15"
+tasks:
+  - id: d13
+    title: "Диктант 13"
+  - id: d14
+    title: "Диктант 14"
+  - id: d15
+    title: "Диктант 15"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 13"
+    id: d13
+  - type: audio
+    src: "/audio/module12/13.mp3"
+    title: "Аудиозапись диктанта 13"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/13.jpg"
+    alt: "Нотная запись диктанта 13"
+
+  - type: heading
+    text: "Диктант 14"
+    id: d14
+  - type: audio
+    src: "/audio/module12/14.mp3"
+    title: "Аудиозапись диктанта 14"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/14.jpg"
+    alt: "Нотная запись диктанта 14"
+
+  - type: heading
+    text: "Диктант 15"
+    id: d15
+  - type: audio
+    src: "/audio/module12/15.mp3"
+    title: "Аудиозапись диктанта 15"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module12/photoLes1/15.jpg"
+    alt: "Нотная запись диктанта 15"
+

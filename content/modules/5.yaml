@@ -1,0 +1,16 @@
+number: 5
+title: Мажорные гаммы с бемолями
+plannedLessons: 8
+summary: Мажор по квинтовому кругу в бемольных тональностях — до Ces-dur.
+openLessons:
+  - 1
+  - 2
+topics:
+  - C-dur
+  - F-dur
+  - Bb-dur
+  - Es-dur
+  - As-dur
+  - Des-dur
+  - Ges-dur
+  - Ces-dur

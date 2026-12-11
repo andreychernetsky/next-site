@@ -1,0 +1,23 @@
+# Урок 2 модуля 18 — Диктант 33.
+module: 18
+order: 2
+title: "Диктант 33"
+tasks:
+  - id: d33
+    title: "Диктант 33"
+
+blocks:
+  - type: text
+    html: >-
+      <p>Послушайте запись и запишите ритм. Затем откройте проверку и сверьтесь со схемой.</p>
+
+  - type: heading
+    text: "Диктант 33"
+    id: d33
+  - type: audio
+    src: "/audio/module18/33.mp3"
+    title: "Аудиозапись диктанта 33"
+  - type: answer
+    title: "Проверить ответ"
+    src: "/img/module18/photoLes1/33.jpg"
+    alt: "Нотная запись диктанта 33"

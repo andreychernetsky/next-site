@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Как оформляется урок</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 13mm; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #0d2b1d;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 3pt 0; }
+
+  .cover {
+    position: relative;
+    padding: 20pt 22pt 18pt;
+    border-radius: 16pt;
+    background: #0d2b1d;
+    color: #fff;
+    overflow: hidden;
+    margin-bottom: 13pt;
+  }
+
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -70pt; top: -90pt;
+    width: 220pt; height: 220pt;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,244,92,.22), transparent 65%);
+  }
+
+  .brand { display: flex; align-items: center; gap: 8pt; margin-bottom: 18pt; }
+
+  .brand__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28pt; height: 28pt; border-radius: 8pt;
+    background: #c9f45c; color: #071d12; font-size: 8pt; font-weight: 800;
+  }
+
+  .brand__name { font-size: 10pt; font-weight: 700; }
+  .brand__sub {
+    display: block; font-size: 7.5pt; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 1pt;
+  }
+
+  .cover h1 { position: relative; z-index: 1; font-size: 23pt; line-height: 1.05; max-width: 128mm; }
+  .cover__lead { position: relative; z-index: 1; margin: 9pt 0 0; font-size: 11pt; color: #c9f45c; font-weight: 600; max-width: 125mm; }
+  .cover__meta { position: relative; z-index: 1; margin-top: 14pt; font-size: 8.5pt; color: rgba(255,255,255,.55); }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 8pt;
+    margin: 13pt 0 7pt; padding-bottom: 5pt;
+    border-bottom: 1pt solid #dfe7d7;
+    break-after: avoid;
+  }
+
+  .section-title__num { font-size: 8.5pt; font-weight: 800; letter-spacing: .14em; color: #2b7a4f; }
+  .section-title h2 { font-size: 14.5pt; }
+
+  .card {
+    border: 1pt solid #dfe7d7;
+    border-radius: 12pt;
+    padding: 11pt 13pt;
+    margin-bottom: 8pt;
+    break-inside: avoid;
+  }
+
+  .card--accent { border-color: #c9f45c; background: #fbfdf6; }
+
+  .card__head { display: flex; align-items: center; gap: 8pt; margin-bottom: 6pt; }
+
+  .card__num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 19pt; height: 19pt; border-radius: 50%;
+    background: #c9f45c; color: #071d12; font-size: 8.5pt; font-weight: 800;
+  }
+
+  .card h3 { font-size: 12pt; }
+
+  pre {
+    margin: 6pt 0 8pt;
+    padding: 8pt 10pt;
+    border-radius: 8pt;
+    background: #f5f8f0;
+    border: 1pt solid #dfe7d7;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 8.3pt;
+    line-height: 1.32;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9.2pt;
+    background: #f5f8f0;
+    padding: 0 3pt;
+    border-radius: 3pt;
+  }
+
+  .steps { margin: 0; padding-left: 15pt; }
+  .steps li { margin: 4pt 0; }
+
+  .note {
+    padding: 9pt 12pt;
+    border-left: 3pt solid #c9f45c;
+    border-radius: 0 8pt 8pt 0;
+    background: #f5f8f0;
+    margin: 8pt 0;
+    break-inside: avoid;
+  }
+
+  .note p:last-child { margin-bottom: 0; }
+
+  .closing {
+    margin-top: 12pt;
+    padding: 13pt 16pt;
+    border-radius: 12pt;
+    background: #0d2b1d;
+    color: #fff;
+    break-inside: avoid;
+  }
+
+  .closing h3 { font-size: 12.5pt; margin-bottom: 5pt; }
+  .closing p { color: rgba(255,255,255,.78); font-size: 9.5pt; margin-bottom: 4pt; }
+  .closing b { color: #c9f45c; }
+
+  .footer {
+    margin-top: 14pt;
+    padding-top: 7pt;
+    border-top: 1pt solid #dfe7d7;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #7a8a7e;
+  }
+
+  .footer b { color: #2b7a4f; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 5pt 0 8pt;
+    break-inside: avoid;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 5pt 7pt;
+    border-bottom: 1pt solid #e6ece0;
+    vertical-align: top;
+  }
+
+  th { color: #2b7a4f; font-weight: 700; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+
+  .yes { color: #2b7a4f; font-weight: 700; }
+  .no { color: #8a8f8a; }
+</style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="brand">
+      <span class="brand__mark">СЭП</span>
+      <span>
+        <span class="brand__name">Онлайн-школа гитары</span>
+        <span class="brand__sub">Студия экспериментальных проектов</span>
+      </span>
+    </div>
+    <h1>Как оформляется урок</h1>
+    <p class="cover__lead">Пошаговый процесс: материалы, файлы, YAML, сборка и проверка</p>
+    <p class="cover__meta">Инструкция · декабрь 2026 · next-site</p>
+  </header>
+
+  <p>
+    Ниже — процесс, по которому я собираю урок из ваших материалов: что нужно прислать,
+    в каком виде, что происходит с файлами и как урок появляется на сайте.
+  </p>
+
+  <div class="section-title">
+    <span class="section-title__num">01</span>
+    <h2>Что нужно для одного урока</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Материал</th><th>Формат</th><th>Нужно</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Название урока и тональность</td><td>текст в сообщении</td><td class="yes">обязательно</td></tr>
+      <tr><td>Номер модуля и порядок урока</td><td>число</td><td class="yes">обязательно</td></tr>
+      <tr><td>Аудио аккомпанемента</td><td>mp3</td><td class="yes">желательно</td></tr>
+      <tr><td>Ноты и схемы</td><td>PDF (одна страница) или JPG</td><td class="yes">обязательно</td></tr>
+      <tr><td>Конспект или план урока</td><td>DOCX / текст</td><td class="no">желательно</td></tr>
+      <tr><td>Цитата и автор</td><td>текст</td><td class="yes">обязательно</td></tr>
+      <tr><td>Делать урок открытым?</td><td>«да / нет»</td><td class="no">по желанию</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <p>
+      Минимальный набор — <b>тональность, цитата, аудио и PDF со схемами</b>. Если есть только
+      аудио, я собираю урок-заготовку: теория, плеер и пометка «схемы готовятся», как в модуле 14.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">02</span>
+    <h2>Пошаговый процесс</h2>
+  </div>
+
+  <div class="card card--accent">
+    <div class="card__head">
+      <span class="card__num">1</span>
+      <h3>Проверяю материалы</h3>
+    </div>
+    <p>
+      Складываю файлы в <code>лекции\moduleN</code>: аудио, PDF, конспект, картинки.
+      Смотрю PDF, чтобы понять, сколько в нём строк-схем и что на них изображено.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">2</span>
+      <h3>Нарезаю PDF на схемы</h3>
+    </div>
+    <p>
+      Одна нотная строка — одна картинка. Нарезка идёт по станкам, с запасом сверху под
+      подписи (аккорды, позиции). Результат — <code>1.jpg</code>, <code>2.jpg</code> … в папке
+      <code>public/img/moduleN/photoLesK</code>.
+    </p>
+    <p><b>Почему не один PDF:</b> так каждая схема открывается на весь экран и грузится отдельно.</p>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">3</span>
+      <h3>Копирую файлы в проект</h3>
+    </div>
+    <pre>public/audio/moduleN/имя.mp3
+public/img/moduleN/photoLesK/1.jpg … N.jpg</pre>
+    <p>
+      Имена делаю по номерам урока и диктанта: <code>20.mp3</code>, <code>20.jpg</code>.
+      Так в YAML короткие и одинаковые пути.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">4</span>
+      <h3>Пишу YAML урока</h3>
+    </div>
+    <p>Файл <code>content/lessons/N-K.yaml</code>: модуль, порядок, название, цитата, задачи, блоки.</p>
+    <pre>module: 13
+order: 2
+title: "Параллельные тональности: e-moll и G-dur"
+quote:
+  text: "…"
+  author: "Жорж Санд"
+tasks:
+  - id: theory
+    title: "Теория: e-moll и G-dur"
+blocks:
+  - type: heading
+    text: "Теория: e-moll и G-dur"
+    id: theory
+  - type: text
+    html: &gt;-
+      &lt;p&gt;Текст теории…&lt;/p&gt;
+  - type: audio
+    src: "/audio/module13/e_G-Em-C-G-D.mp3"
+    title: "Аккомпанемент: Em — C — G — D"
+  - type: image
+    src: "/img/module13/photoLes2/1.jpg"
+    alt: "Гаммы G-dur и e-moll"</pre>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">5</span>
+      <h3>Собираю блоки урока</h3>
+    </div>
+    <p>
+      Обычный порядок: <b>заголовок → теория → аудио → схемы по разделам → проверочные вопросы</b>.
+      Каждый раздел — заголовок и одна-две схемы с подписью.
+    </p>
+    <p>
+      В конце добавляю <code>quiz</code> на 3–4 вопроса: по знакам, трезвучиям, цепочке
+      и тому, что важно контролировать в игре.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <span class="card__num">6</span>
+      <h3>Собираю и проверяю сайт</h3>
+    </div>
+    <p>
+      <code>npm run build</code>, затем открываю страницу модуля и урок: все ли схемы на месте,
+      играет ли аудио, раскрываются ли ответы. Проверяю, что модуль появился в программе.
+    </p>
+  </div>
+
+  <div class="section-title">
+    <span class="section-title__num">03</span>
+    <h2>Структура урока на сайте</h2>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Блок</th><th>Что содержит</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Цитата</b></td><td>текст и автор — выводятся крупно под названием урока</td></tr>
+      <tr><td><b>Задачи урока</b></td><td>нумерованный список разделов, по нему строится навигация</td></tr>
+      <tr><td><b>Теория</b></td><td>абзацы, списки, таблица трезвучий, примечания</td></tr>
+      <tr><td><b>Аудио</b></td><td>аккомпанемент с подписью цепочки</td></tr>
+      <tr><td><b>Схемы</b></td><td>заголовок раздела + картинка, открывается на весь экран</td></tr>
+      <tr><td><b>Проверьте себя</b></td><td>3–4 вопроса с раскрывающимися ответами</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">
+    <span class="section-title__num">04</span>
+    <h2>Что написать в заявке</h2>
+  </div>
+
+  <pre>Модуль: 13
+Урок: 2
+Тема: Параллельные тональности e-moll и G-dur
+Цитата: Вера — это приятное волнение и энтузиазм…
+Автор: Жорж Санд
+Аудио: e_G Em C G D.mp3
+Схемы: параллель G_e.pdf
+Открыть урок: да</pre>
+
+  <p>Файлы можно просто приложить к сообщению или положить в <code>лекции\moduleN</code> — дальше я разберусь.</p>
+
+  <div class="section-title">
+    <span class="section-title__num">05</span>
+    <h2>Частые ошибки</h2>
+  </div>
+
+  <ul>
+    <li><b>PDF с несколькими страницами</b> — лучше одна страница: нарезка получается ровнее.</li>
+    <li><b>Схемы без подписей</b> — если на PDF нет аккордов или позиций, я подписываю разделы по смыслу.</li>
+    <li><b>Аудио с другим именем</b>, чем в YAML, — плеер молчит. Имена должны совпадать.</li>
+    <li><b>Нет цитаты</b> — урок теряет оформление; пришлите текст и автора.</li>
+    <li><b>Не указан модуль</b> — урок может уехать не туда, как это было с 10-1.</li>
+  </ul>
+
+  <div class="closing">
+    <h3>Короткий чек-лист</h3>
+    <p><b>1.</b> Есть тональность, цитата с автором, аудио и PDF со схемами.</p>
+    <p><b>2.</b> Указаны модуль и порядок урока; решено, открывать ли его.</p>
+    <p><b>3.</b> Схемы нарезаны, файлы лежат в <code>public</code>, пути совпадают.</p>
+    <p><b>4.</b> Сборка проходит, урок открывается, аудио играет, ответы раскрываются.</p>
+  </div>
+
+  <div class="footer">
+    <span><b>СЭП</b> · онлайн-школа гитары</span>
+    <span>Как оформляется урок · next-site</span>
+  </div>
+
+</body>
+</html>
